@@ -1,0 +1,56 @@
+{
+  "kvkk": {
+    "ad": "Kişisel Verilerin Korunması Kanunu",
+    "tur": "Kanun",
+    "sayi": "6698",
+    "kisa_ad": "6698 s. KVKK",
+    "kaynak_dosya": "kvkk.docx",
+    "surum_tarihi": "2024-06-03",
+    "indirme_tarihi": "2026-09-24"
+  },
+  "kvkk-imha": {
+    "ad": "Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik",
+    "tur": "Yönetmelik",
+    "sayi": null,
+    "kisa_ad": "İmha Yönetmeliği",
+    "kaynak_dosya": "kvkk-imha.html",
+    "surum_tarihi": null,
+    "indirme_tarihi": "2026-09-24"
+  },
+  "kvkk-aydinlatma": {
+    "ad": "Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ",
+    "tur": "Tebliğ",
+    "sayi": null,
+    "kisa_ad": "Aydınlatma Tebliği",
+    "kaynak_dosya": "kvkk-aydinlatma.html",
+    "surum_tarihi": null,
+    "indirme_tarihi": "2026-09-24"
+  },
+  "6493": {
+    "ad": "Ödeme ve Menkul Kıymet Mutabakat Sistemleri, Ödeme Hizmetleri ve Elektronik Para Kuruluşları Hakkında Kanun",
+    "tur": "Kanun",
+    "sayi": "6493",
+    "kisa_ad": "6493 s. Kanun",
+    "kaynak_dosya": "6493.docx",
+    "surum_tarihi": "2025-12-25",
+    "indirme_tarihi": "2026-09-24"
+  },
+  "odeme-yonetmelik": {
+    "ad": "Ödeme Hizmetleri ve Elektronik Para İhracı ile Ödeme Hizmeti Sağlayıcıları Hakkında Yönetmelik",
+    "tur": "Yönetmelik",
+    "sayi": null,
+    "kisa_ad": "Ödeme Hizmetleri Yönetmeliği",
+    "kaynak_dosya": "odeme-yonetmelik.docx",
+    "surum_tarihi": "2026-09-04",
+    "indirme_tarihi": "2026-09-24"
+  },
+  "5549": {
+    "ad": "Suç Gelirlerinin Aklanmasının Önlenmesi Hakkında Kanun",
+    "tur": "Kanun",
+    "sayi": "5549",
+    "kisa_ad": "5549 s. Kanun",
+    "kaynak_dosya": "5549.docx",
+    "surum_tarihi": "2024-08-20",
+    "indirme_tarihi": "2026-09-24"
+  }
+}
