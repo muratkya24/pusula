@@ -25,7 +25,8 @@ soru ──► arama: en yakın 5 kart ──► kaynaklar + kurallar ──► 
 Öne çıkan sonuçlar (ayrıntı ve sınırlar [aşağıda](#yapılan-testler-ve-sonuçları)):
 
 - Doğru maddeyi ilk 5 sonuçta bulma (**Hit@5**): **%89,3** (50/56 soru).
-- Verilen cevapların **tamamında** kaynak gösterildi (28/28); %89,3'ünde gösterilen kaynak beklenen maddeydi.
+- Kapsam dışı soruların **%92,3'ü** (12/13) doğru reddedildi; cevaplanabilir soruların %5,4'ü (3/56) yanlışlıkla reddedildi.
+- Verilen cevapların **tamamında** kaynak gösterildi (53/53); %90,6'sında gösterilen kaynak beklenen maddeydi.
 - Yanıt süresi ortancası **37 saniye** (MacBook Air M4, 24 GB); 20 saniyelik hedef bu donanımda karşılanmadı.
 - Cevapların içerik doğruluğu **henüz ölçülmedi**.
 
@@ -199,7 +200,7 @@ düzeyinde işaretlidir (`kvkk:5`).
 
 ### Ayrıştırma doğrulaması
 
-- 16 birim testi (madde, fıkra ve bent ayrıştırma, dipnot temizliği, BM25, atıf denetimi).
+- 17 birim testi (madde, fıkra ve bent ayrıştırma, dipnot temizliği, BM25, atıf denetimi).
 - Uçtan uca denetim: 230 maddenin 230'u nihai kartlardan birebir geri kurulabiliyor.
 
 ### Deney 1 — Metin nasıl parçalanmalı?
@@ -250,51 +251,65 @@ Kırpmanın kendisi ise BM25'i 37'den 47'ye çıkarıyor: Türkçede ek sorunu g
 
 Koşullar: MacBook Air (Apple M4, 24 GB, fansız), `Qwen3-14B-Q4_K_M`, llama.cpp 0.5.0, 8.192
 token'lık bağlam penceresi, soru başına 5 kart, cevap üst sınırı 300 token, düşünme modu kapalı,
-sıcaklık 0. **Kapsam: 69 sorunun ilk 29'u** (hepsi cevaplanabilir). Ham kayıt: `eval/sonuclar/`.
+sıcaklık 0. **Kapsam: 69 sorunun tamamı** (56 cevaplanabilir, 13 kapsam dışı), tek çalıştırma,
+11 Aralık 2026. Ölçüm sırasında bellek sıkıştı ve swap 8 GB'a çıktı; süreler bundan etkilenmiş
+olabilir. Ham kayıt: `eval/sonuclar/`.
+
+| Ret | |
+|---|---|
+| Doğru ret (kapsam dışı soruyu reddetme) | **12/13 = %92,3** |
+| Yanlış ret (cevaplanabilir soruyu reddetme) | 3/56 = %5,4 |
+
+| Kaynak gösterme (cevap verilen 53 soru) | |
+|---|---|
+| Cevapta en az bir atıf var | 53/53 = %100 |
+| Atıf beklenen maddeyi gösteriyor | 48/53 = %90,6 |
 
 | Süre | |
 |---|---|
-| Yanıt süresi, ortanca (p50) | **37,0 sn** |
-| Yanıt süresi, p90 | 47,4 sn |
-| Arama | 0,16 sn |
-| Girdi: kuralları ve kaynakları okuma | ortalama 1.983 token, 25,8 sn, **67 token/sn** |
-| Çıktı: cevabı yazma | ortalama 91 token, 10,3 sn, **8,9 token/sn** |
-
-| Kaynak gösterme ve ret | |
-|---|---|
-| Cevapta en az bir atıf var | 28/28 = %100 |
-| Atıf beklenen maddeyi gösteriyor | 25/28 = %89,3 |
-| Yanlış ret (cevaplanabilir soruyu reddetme) | 1/29 = %3,4 |
+| Yanıt süresi, ortanca (p50) | **37,2 sn** (cevap verilenler 40,9 sn, reddedilenler 28,3 sn) |
+| Yanıt süresi, p90 | 49,7 sn |
+| Arama | 0,35 sn |
+| Girdi: kuralları ve kaynakları okuma | ortalama 1.912 token, 27,9 sn, **59 token/sn** |
+| Çıktı: cevabı yazma | ortalama 73 token, 9,5 sn, **7,7 token/sn** |
 
 Ölçümden çıkan notlar:
 
-- **Sürenin çoğu okumadır.** Kaynakları okumak (26 sn), cevabı yazmaktan (10 sn) uzun sürüyor.
-- **Bilgisayar ısındıkça yavaşlıyor.** İlk 10 soruda okuma 73, yazma 9,4 token/sn; son 10 soruda
-  64,6 ve 8,5. Soğuk makinede tek soruyla ölçülen hız (96 ve 10,4 token/sn) sürekli kullanımı
+- **Sürenin çoğu okumadır.** Kaynakları okumak (28 sn), cevabı yazmaktan (10 sn) uzun sürüyor.
+  Ret cümlesi kısa olsa da model önce bütün kaynakları okuduğu için ret de 28 saniye sürüyor.
+- **Bilgisayar ısındıkça yavaşlıyor.** İlk 10 soruda okuma 76, yazma 9,9 token/sn; son 10 soruda
+  55 ve 8,1. Soğuk makinede tek soruyla ölçülen hız (96 ve 10,4 token/sn) sürekli kullanımı
   olduğundan iyi gösterir.
+- **Davranış tekrarlanabilir.** İlk 29 soru Ekim'de de ölçülmüştü; aynı sorular reddedildi, aynı
+  sorularda atıf beklenen maddeyi göstermedi. Süre ise bu kez daha uzundu (p50 37,0 → 41,7 sn).
 - **Düşünme modu pahalı.** Açıkken kısa bir soru 5 saniyeden 32 saniyeye çıktı; kapalı tutuldu.
 - **Önbellek ölçümü yanıltabilir.** Sunucu daha önce okuduğu istemi yeniden okumaz; aynı soru
   ikinci kez sorulunca süre 34,8 saniyeden 13,2 saniyeye indi. Ölçüm, sunucu yeniden
   başlatıldıktan sonra yapıldı.
+- **Model fıkrayı bazen yanlış biçimde yazıyor:** `[5549 s. Kanun, m.19/A, m.1]`. Atıf denetimi
+  bunu "verilen kaynaklarda yok" diye işaretliyor (3 cevap); elle bakıldığında üçü de uydurma
+  kaynak değil, fıkra biçim hatası.
 
 ### Hedeflere göre durum
 
 | Kriter | Hedef | Durum |
 |---|---|---|
 | Doğru kaynağı bulma (Hit@5) | ≥ %80 | **%89,3** — karşılandı |
-| Yanlış ret | ≤ %10 | %3,4 — 56 sorunun 29'unda ölçüldü |
-| Yanıt süresi (p50) | ≤ 20 sn | 37,0 sn — karşılanmadı |
-| Doğru ret (kapsam dışı soruyu reddetme) | ≥ %80 | ölçülmedi |
+| Doğru ret (kapsam dışı soruyu reddetme) | ≥ %80 | **%92,3** — karşılandı |
+| Yanlış ret | ≤ %10 | **%5,4** — karşılandı |
+| Yanıt süresi (p50) | ≤ 20 sn | 37,2 sn — karşılanmadı |
 | Cevap doğruluğu | ≥ %75 | ölçülmedi |
 
 ### Sınırlamalar
 
 - **Cevap doğruluğu ölçülmedi.** Ölçülen, doğru maddenin bulunması ve kaynak gösterilmesidir;
   cevapların içeriği referans cevaplarla karşılaştırılmadı.
-- **Doğru ret ölçülmedi.** Kapsam dışı 13 soru uçtan uca ölçüme girmedi; yalnız ikisi elle
-  denendi, ikisinde de ret cümlesi geldi.
-- **Arama kaçırdığında model her zaman reddetmiyor.** 29 sorunun üçünde doğru madde modele
-  ulaşmadı; model yine de önündeki kaynaklardan atıflı cevap yazdı.
+- **Kapsam dışı bir soru cevaplandı.** Bankacılık Kanunu'nu soran q68'de model reddetmek yerine
+  konunun 5411 sayılı kanunda düzenlendiğini söyleyip 6493'e atıf yaptı.
+- **Arama kaçırdığında model her zaman reddetmiyor.** Cevap verilen 53 sorunun dördünde doğru
+  madde modele ulaşmadı; model yine de önündeki kaynaklardan atıflı cevap yazdı.
+- **Doğru madde önündeyken de kaçırabiliyor.** q31'de cevabın olduğu madde verildiği hâlde model
+  reddetti; q36'da başka bir maddeye atıf yaptı.
 - **Gündelik dil ile mevzuat dili ayrışınca arama zorlanıyor.** Soru "müşteri" der, kanun "ilgili
   kişi". Bütün deneylerde kaçan sorular bu türdendir; hibrit arama da çözmedi.
 - **Test seti küçüktür ve sistemi geliştiren kişi tarafından yazılmıştır;** hukukçu onayından
