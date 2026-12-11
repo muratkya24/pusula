@@ -29,6 +29,7 @@ ekle: ad [X, m.7] ise [X, m.7] ya da fıkrasıyla [X, m.7/2].
 4. Türkçe yaz. Kısa ve net ol: en fazla 5 cümle. Kaynak metnini uzun uzun kopyalama."""
 
 ATIF = re.compile(r"\[([^\[\]]+)\]")
+MADDE = re.compile(r"(?:geçici |ek )?m\.[\w/-]+")
 
 
 def kaynak_etiketi(kart: dict) -> str:
@@ -87,8 +88,17 @@ def modele_sor(mesajlar: list[dict]) -> dict:
     }
 
 
+def atifi_ac(atif: str) -> list[str]:
+    ad, _, kalan = atif.partition(", ")
+    parcalar = [p.strip() for p in kalan.split(",")]
+    if len(parcalar) < 2 or not all(MADDE.fullmatch(p) for p in parcalar):
+        return [atif]
+    return [f"{ad}, {p}" for p in parcalar]
+
+
 def atiflari_denetle(metin: str, etiketler: list[str]) -> tuple[list[str], list[str]]:
-    atiflar = [a.strip() for kose in ATIF.findall(metin) for a in kose.split(";") if a.strip()]
+    atiflar = [p for kose in ATIF.findall(metin) for a in kose.split(";") if a.strip()
+               for p in atifi_ac(a.strip())]
     gecersiz = [a for a in atiflar
                 if not any(a == e or a.startswith((e + "/", e + "-")) for e in etiketler)]
     return atiflar, gecersiz

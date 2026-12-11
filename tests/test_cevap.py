@@ -21,3 +21,12 @@ def test_atif_denetimi():
     atiflar, gecersiz = atiflari_denetle(cevap, etiketler)
     assert len(atiflar) == 4
     assert gecersiz == ["6698 s. KVKK, m.51", "Kaynak 1"]
+
+
+def test_tek_parantezde_birden_fazla_madde():
+    etiketler = ["Ödeme Hizmetleri Yönetmeliği, m.62", "Ödeme Hizmetleri Yönetmeliği, geçici m.1"]
+    cevap = "Uygulanır [Ödeme Hizmetleri Yönetmeliği, m.62/3, geçici m.1]. Ayrıca [Ödeme Hizmetleri Yönetmeliği, m.62, m.1]."
+    atiflar, gecersiz = atiflari_denetle(cevap, etiketler)
+    assert atiflar == ["Ödeme Hizmetleri Yönetmeliği, m.62/3", "Ödeme Hizmetleri Yönetmeliği, geçici m.1",
+                       "Ödeme Hizmetleri Yönetmeliği, m.62", "Ödeme Hizmetleri Yönetmeliği, m.1"]
+    assert gecersiz == ["Ödeme Hizmetleri Yönetmeliği, m.1"]
